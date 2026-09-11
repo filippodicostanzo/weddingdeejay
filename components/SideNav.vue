@@ -7,10 +7,6 @@
         <font-awesome-icon :icon="['fas', 'times']" class="w-[20px] top-[10px]" />
       </button>
       <nav class="mobile-menu">
-
-
-        <client-only>
-
           <ul class="text-primary font-poppins font-bold flex justify-center mt-5 text-2xl space-x-3">
             <li>
               <a :href="config.public.linkFacebook" target="_blank">
@@ -58,7 +54,6 @@
               </NuxtLink>
             </li>
           </ul>
-        </client-only>
       </nav>
     </div>
   </div>
@@ -66,13 +61,13 @@
 
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, nextTick } from 'vue';
 import { emitter as eventBus } from "../utils/eventBus";
 import menu from '~/static/data/menu.json';
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { useRoute, useRuntimeConfig } from "#app";
 
-const menuData = ref([]);
+const menuData = menu;
 const sidemenu = ref(null);
 const backdrop = ref(null);
 
@@ -80,8 +75,6 @@ const backdrop = ref(null);
 const config = useRuntimeConfig();
 
 const route = useRoute();
-
-console.log('Current route path:', route.path);
 
 const isLinkActive = (slug) => {
   // Gestione speciale per l'homepage
@@ -109,8 +102,6 @@ const closeSidebar = () => {
 };
 
 onMounted(() => {
-  menuData.value = menu;
-  console.log(menuData);
   eventBus.on('openSideNav', () => {
     nextTick(() => {
       sidemenu.value.classList.remove('slide-out');

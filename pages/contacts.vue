@@ -25,9 +25,7 @@
 
 import Title from "~/components/Title.vue";
 
-onMounted(() => {
-  useContactsSeo();
-});
+useContactsSeo();
 </script>
 <style scoped>
 

@@ -460,6 +460,7 @@ import { useRuntimeConfig } from "nuxt/app";
 import axios from "axios";
 import { useReCaptcha } from "vue-recaptcha-v3";
 
+useQuoteSeo();
 
 // Recupera i metodi dal composable
 const {
@@ -938,10 +939,6 @@ onMounted(async () => {
       formError.value = 'Error loading data. Please refresh the page.'
     }
   }
-})
-
-onMounted(() => {
-  useQuoteSeo();
 })
 </script>
 

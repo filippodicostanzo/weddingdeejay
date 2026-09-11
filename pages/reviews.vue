@@ -103,42 +103,52 @@
 <script setup>
 
 import Title from "~/components/Title.vue";
-import { ref, onMounted, computed } from "vue";
+import { computed, watch } from "vue";
 import { useGoogleReviewsService } from "~/api/services/googlereviews";
 import { format } from "date-fns";
 
-const loading = ref(true);
-const error = ref(null);
-
 const { getReviews } = useGoogleReviewsService();
+const { getOrganizationWithReviews, injectStructuredData } = useStructuredData();
 
-const reviewsData = ref([]);
+const { data: reviewsData, pending: loading, error } = await useAsyncData('reviews', () => getReviews())
 
-const fetchReviewData = async () => {
-  loading.value = true;
-  try {
-    reviewsData.value = await getReviews();
-    useReviewsSeo(reviewsData.value);
-  } catch (err) {
-    console.error('Error loading review data:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
+const applyReviewsSeo = (reviews) => {
+  useReviewsSeo(reviews ?? [])
+
+  if (!reviews?.length) {
+    return
   }
+
+  const reviewSchemas = reviews.slice(0, 10).map(review => ({
+    author: review.author_name || 'Anonymous',
+    reviewBody: review.review_text || '',
+    datePublished: review.review_datetime_utc || new Date().toISOString(),
+    reviewRating: review.rating || 5
+  }));
+
+  const avgRating = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
+
+  injectStructuredData(getOrganizationWithReviews(
+    reviewSchemas,
+    {
+      ratingValue: parseFloat(avgRating.toFixed(1)),
+      reviewCount: reviews.length
+    }
+  ));
 }
 
-onMounted(() => {
-  fetchReviewData();
-});
+applyReviewsSeo(reviewsData.value)
 
-// Calculate average rating
+watch(reviewsData, (reviews) => {
+  applyReviewsSeo(reviews)
+})
+
 const averageRating = computed(() => {
   if (!reviewsData.value || reviewsData.value.length === 0) return 0
   const sum = reviewsData.value.reduce((acc, review) => acc + review.rating, 0)
   return (sum / reviewsData.value.length).toFixed(1)
 })
 
-// Calculate 5-star percentage
 const fiveStarPercentage = computed(() => {
   if (!reviewsData.value || reviewsData.value.length === 0) return 0
   const fiveStarCount = reviewsData.value.filter(review => review.rating === 5).length

@@ -23,46 +23,20 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted} from "vue";
 import LoadSpinner from "~/components/LoadSpinner.vue";
 import {useLiveSetService} from "~/api/services/livesets";
 import Title from "~/components/Title.vue";
-
-const loading = ref(true)
-const error = ref(null)
-const livesets = ref([])
+import { watch } from "vue";
 
 const {getLiveSets} = useLiveSetService()
 
-const fetchAllData = async () => {
-  loading.value = true  // Settiamo loading a true all'inizio del fetch
-  try {
-    const [
-      livesetsData,
+const { data: livesets, pending: loading, error } = await useAsyncData('livesets', () => getLiveSets())
 
-    ] = await Promise.all([
-      getLiveSets(),
-    ])
-
-    livesets.value = livesetsData
-
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati:', err)
-    error.value = err
-  } finally {
-    loading.value = false  // Settiamo loading a false sia in caso di successo che di errore
-  }
-}
-
-
-onMounted(() => {
-  fetchAllData()
-  useLiveSetsSeo(livesets.value, 'list');
-})
+useLiveSetsSeo(livesets.value ?? [], 'list')
 
 watch(livesets, (newLivesets) => {
   if (newLivesets?.length) {
-    useLiveSetsSeo(newLivesets);
+    useLiveSetsSeo(newLivesets, 'list');
   }
 });
 

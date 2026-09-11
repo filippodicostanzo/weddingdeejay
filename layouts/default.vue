@@ -14,9 +14,6 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import {generateSeoMeta} from '../config/seo.js'
-
-useHead(generateSeoMeta())
 
 onMounted(() => {
   // Aggiungi la classe overflow-y al body

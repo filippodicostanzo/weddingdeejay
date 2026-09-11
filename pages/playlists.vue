@@ -26,36 +26,14 @@
 </template>
 
 <script setup>
-
-import {onMounted, ref} from "vue";
 import {usePlaylistService} from "~/api/services/playlists";
 import Title from "~/components/Title.vue";
 
-
-const loading = ref(true);
-const error = ref(null);
-
 const {getPlaylists} = usePlaylistService();
 
-const playlistsData = ref([]);
+const { data: playlistsData, pending: loading, error } = await useAsyncData('playlists', () => getPlaylists())
 
-const fetchPlaylistData = async () => {
-  loading.value = true;
-  try {
-    playlistsData.value = await getPlaylists();
-  } catch (err) {
-    console.error('Error loading playlist data:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
-  }
-}
-
-onMounted(() => {
-  fetchPlaylistData();
-  usePlaylistsSeo(playlistsData.value);
-});
-
+usePlaylistsSeo(playlistsData.value ?? [])
 </script>
 
 <style scoped>

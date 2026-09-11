@@ -14,7 +14,80 @@ export default defineNuxtConfig({
         'swiper/css/navigation',
         'swiper/css/pagination'
     ],
-    modules: ['@nuxtjs/google-fonts', '@dargmuesli/nuxt-cookie-control', 'nuxt-gtag'],
+    modules: ['@nuxtjs/google-fonts', '@dargmuesli/nuxt-cookie-control', 'nuxt-gtag', '@nuxtjs/sitemap'],
+
+    site: {
+        url: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.weddingdeejayamalficoast.com',
+        name: 'Wedding Deejay',
+        trailingSlash: true,
+    },
+
+    experimental: {
+        defaults: {
+            nuxtLink: {
+                trailingSlash: 'append',
+            },
+        },
+    },
+
+    sitemap: {
+        strictNuxtContentPaths: true,
+        autoLastmod: true,
+        credits: false,
+        zeroRuntime: true,
+        exclude: [
+            '/private/**',
+            '/landing',
+            '/offers/wedding-planner',
+            '/artists/contacts',
+            '/venues/contacts',
+            '/livesets/contacts',
+            '/useful-links/contacts'
+        ],
+        urls: async () => {
+            const { useArtistService } = await import('./api/services/artists')
+            const { useLocationService } = await import('./api/services/locations')
+            const { useLiveSetService } = await import('./api/services/livesets')
+
+            const artistService = useArtistService()
+            const venueService = useLocationService()
+            const livesetService = useLiveSetService()
+
+            try {
+                const [artists, venues, livesets] = await Promise.all([
+                    artistService.getArtists(),
+                    venueService.getLocations(),
+                    livesetService.getLiveSets()
+                ])
+
+                const artistUrls = artists.map(artist => ({
+                    loc: `/artists/${artist.identifier}`,
+                    lastmod: new Date(),
+                    changefreq: 'monthly',
+                    priority: 0.8
+                }))
+
+                const venueUrls = venues.map(venue => ({
+                    loc: `/venues/${venue.identifier}`,
+                    lastmod: new Date(),
+                    changefreq: 'monthly',
+                    priority: 0.8
+                }))
+
+                const livesetUrls = livesets.map(liveset => ({
+                    loc: `/livesets/${liveset.identifier}`,
+                    lastmod: new Date(),
+                    changefreq: 'monthly',
+                    priority: 0.7
+                }))
+
+                return [...artistUrls, ...venueUrls, ...livesetUrls]
+            } catch (error) {
+                console.error('Errore durante la generazione delle URL per la sitemap:', error)
+                return []
+            }
+        }
+    },
 
     ...googleFonts,
     ...cookies,

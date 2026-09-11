@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useArtistService } from '~/api/services/artists'
 import { useInstagramService } from "~/api/services/instagram"
 import { useLiveSetService } from "~/api/services/livesets";
@@ -25,18 +25,20 @@ import { useServiceService } from "~/api/services/services"
 import { useYoutubeService } from '~/api/services/youtube'
 import { useGoogleReviewsService } from '~/api/services/googlereviews'
 
+useHomeSeo()
 
-const artists = ref([])
-const instagram = ref([])
-const livesets = ref([])
-const locations = ref([])
-const packages = ref([])
-const playlists = ref([])
-const googleReviews = ref([])
-const services = ref([])
-const youtube = ref([])
-const loading = ref(true)  // Inizia come true
-const error = ref(null)
+const {
+  getOrganizationSchema,
+  getLocalBusinessSchema,
+  getWebsiteSchema,
+  injectStructuredData
+} = useStructuredData()
+
+injectStructuredData([
+  getOrganizationSchema(),
+  getLocalBusinessSchema(),
+  getWebsiteSchema()
+])
 
 const { getArtists } = useArtistService()
 const { getPosts } = useInstagramService()
@@ -48,64 +50,51 @@ const { getServices } = useServiceService()
 const { getVideos: getYoutubeVideos } = useYoutubeService()
 const { getReviews: getGoogleReviews } = useGoogleReviewsService()
 
-const fetchAllData = async () => {
-  loading.value = true  // Settiamo loading a true all'inizio del fetch
-  try {
-    const [
-      artistsData,
-      instagramData,
-      livesetsData,
-      locationsData,
-      packagesData,
-      playlistsData,
-      googleReviewsData,
-      serivcesData,
-      youtubeData
-    ] = await Promise.all([
-      getArtists(),
-      getPosts(),
-      getLiveSets(),
-      getLocations(),
-      getPackages(),
-      getPlaylists(),
-      getGoogleReviews(),
-      getServices(),
-      getYoutubeVideos()
-    ])
+const { data: homeData, pending: loading, error } = await useAsyncData('home-page-data', async () => {
+  const [
+    artistsData,
+    instagramData,
+    livesetsData,
+    locationsData,
+    packagesData,
+    playlistsData,
+    googleReviewsData,
+    servicesData,
+    youtubeData
+  ] = await Promise.all([
+    getArtists(),
+    getPosts(),
+    getLiveSets(),
+    getLocations(),
+    getPackages(),
+    getPlaylists(),
+    getGoogleReviews(),
+    getServices(),
+    getYoutubeVideos()
+  ])
 
-    artists.value = artistsData
-    instagram.value = instagramData
-    livesets.value = livesetsData
-    locations.value = locationsData
-    packages.value = packagesData
-    playlists.value = playlistsData
-    googleReviews.value = googleReviewsData
-    services.value = serivcesData
-    youtube.value = youtubeData?.data ? youtubeData.data.slice(0, 6) : []
-
-    console.log('📺 YouTube Data received:', youtubeData)
-    console.log('📺 YouTube videos assigned:', youtube.value)
-    console.log('📺 YouTube videos count:', youtube.value?.length)
-
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati:', err)
-    error.value = err
-  } finally {
-    loading.value = false  // Settiamo loading a false sia in caso di successo che di errore
+  return {
+    artists: artistsData,
+    instagram: instagramData,
+    livesets: livesetsData,
+    locations: locationsData,
+    packages: packagesData,
+    playlists: playlistsData,
+    googleReviews: googleReviewsData,
+    services: servicesData,
+    youtube: youtubeData?.data ? youtubeData.data.slice(0, 6) : []
   }
-}
-
-watch([artists, instagram, livesets, locations, packages, playlists, googleReviews, services, youtube],
-  ([newArtists, newInstagram, newLivesets, newLocations, newPackages, newPlaylists, newGoogleReviews, newServices, newYoutube]) => {
-    if (!loading.value && newArtists?.length) {
-      useHomeSeo();
-    }
-  });
-
-onMounted(() => {
-  console.log('Component mounted, starting packages fetch...')
-  fetchAllData()
 })
+
+const artists = computed(() => homeData.value?.artists ?? [])
+const instagram = computed(() => homeData.value?.instagram ?? [])
+const livesets = computed(() => homeData.value?.livesets ?? [])
+const locations = computed(() => homeData.value?.locations ?? [])
+const packages = computed(() => homeData.value?.packages ?? [])
+const playlists = computed(() => homeData.value?.playlists ?? [])
+const googleReviews = computed(() => homeData.value?.googleReviews ?? [])
+const services = computed(() => homeData.value?.services ?? [])
+const youtube = computed(() => homeData.value?.youtube ?? [])
 </script>
 
 <style scoped></style>

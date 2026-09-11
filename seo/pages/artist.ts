@@ -4,19 +4,19 @@ import type {Artist} from "~/api/types";
 export const singleArtistSeo = {
     generateMeta: (artist: Artist) => ({
         title: `${artist.name} - Professional Wedding DJ in Amalfi Coast`,
-        description: `Book ${artist.name}, professional wedding DJ specializing in ${artist.category.name}. Creating unforgettable musical experiences for luxury weddings in the Amalfi Coast.`,
-        keywords: `${artist.name}, wedding dj, ${artist.category.name}, amalfi coast dj, professional wedding entertainer`,
-        image: artist.cover.url,
-        url: `${process.env.NUXT_PUBLIC_SITE_URL}/artists/${artist.identifier}`
+        description: `Book ${artist.name}, professional wedding DJ specializing in ${artist.category?.name ?? 'luxury events'}. Creating unforgettable musical experiences for luxury weddings in the Amalfi Coast.`,
+        keywords: `${artist.name}, wedding dj, ${artist.category?.name ?? 'wedding entertainment'}, amalfi coast dj, professional wedding entertainer`,
+        image: artist.cover?.url,
+        url: `/artists/${artist.identifier}`
     }),
     generateSchema: (artist: Artist) => ({
         "@context": "https://schema.org",
         "@type": "Person",
         "name": artist.name,
-        "image": artist.cover.url,
+        "image": artist.cover?.url,
         "description": artist.biography,
-        "jobTitle": artist.category.name,
-        "url": `${process.env.NUXT_PUBLIC_SITE_URL}/artists/${artist.identifier}`,
+        "jobTitle": artist.category?.name ?? 'Wedding DJ',
+        "url": `/artists/${artist.identifier}`,
         "worksFor": {
             "@type": "Organization",
             "name": "Wedding Deejay",

@@ -1,1 +1,10 @@
+# Robots.txt for Wedding Deejay
+User-agent: *
+Allow: /
 
+# Blocca pagine private
+Disallow: /private/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://www.weddingdeejayamalficoast.com/sitemap.xml

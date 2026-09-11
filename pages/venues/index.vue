@@ -14,7 +14,6 @@
                :key="location.identifier"
                class="group relative lg:min-h-[500px] min-h-[400px] bg-cover bg-center overflow-hidden transition-transform duration-300 border-[20px] border-white"
                :style="`background-image: url(${location.cover.url})`">
-            <!-- Overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent top-1/2"></div>
             <nuxt-link :to="`/venues/${location.identifier}`" class="block relative z-10 h-full">
               <img
@@ -36,35 +35,18 @@
 
 import Title from "~/components/Title.vue";
 import {useLocationService} from "~/api/services/locations";
-import {onMounted, ref, watch} from "vue";
-
-const loading = ref(true);
-const error = ref(null);
+import { watch } from "vue";
 
 const {getLocations} = useLocationService();
-const locationsData = ref([]);
 
-const fetchLocationData = async () => {
-  loading.value = true;
-  try {
-    locationsData.value = await getLocations();
-  } catch (err) {
-    console.error('Error loading location data:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
-  }
-}
+const { data: locationsData, pending: loading, error } = await useAsyncData('venues', () => getLocations())
+
+useVenuesSeo(locationsData.value ?? [], 'list')
 
 watch(locationsData, (newLocations) => {
   if (newLocations?.length) {
-    useVenuesSeo(newLocations);
+    useVenuesSeo(newLocations, 'list');
   }
-});
-
-onMounted(() => {
-  fetchLocationData();
-  useVenuesSeo(locationsData.value, 'list');
 });
 
 </script>

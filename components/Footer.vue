@@ -49,7 +49,7 @@ const config = useRuntimeConfig();
           <ul class="contacts-list space-y-4">
             <li class="mt-4 flex items-center justify-center lg:justify-start">
               <font-awesome-icon :icon="['fas', 'map-marker-alt']" class="text-primary mr-2" />
-              <nuxt-link to="contacts" tag="a" class="text-white text-l font-montserrat">Amalfi Coast</nuxt-link>
+              <nuxt-link to="/contacts" tag="a" class="text-white text-l font-montserrat">Amalfi Coast</nuxt-link>
             </li>
             <li class=" flex items-center justify-center lg:justify-start">
               <font-awesome-icon :icon="['fas', 'phone']" class="text-primary mr-2" />

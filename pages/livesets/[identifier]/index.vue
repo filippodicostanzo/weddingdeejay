@@ -16,7 +16,6 @@
             <div class="space-y-4">
               <img :src="liveSet.cover.url" :alt="liveSet.name" class="h-[500px] object-cover object-center w-full "/>
               <div>
-                <!-- Aggiungiamo qui il player -->
                 <MixcloudPlayer
                     v-if="liveSet.url"
                     :mixcloud-url="liveSet.url"
@@ -61,44 +60,30 @@
 <script setup>
 
 import Title from "~/components/Title.vue";
-import {ref, computed, onMounted} from 'vue';
+import { watch } from 'vue';
 import {useRoute} from "#vue-router";
 import {useLiveSetService} from "~/api/services/livesets";
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 
-const liveSet = ref(null)
-const loading = ref(true);
-const error = ref(null);
 const route = useRoute();
-
 const {getLiveSets} = useLiveSetService();
 
-const fetchLiveSetData = async () => {
-  loading.value = true;
-  try {
+const { data: liveSet, pending: loading, error } = await useAsyncData(
+  `liveset-${route.params.identifier}`,
+  async () => {
     const liveSetsData = await getLiveSets();
-    console.log(liveSetsData);
-    const liveSetIdentifier = route.params.identifier;
-    liveSet.value = liveSetsData.find(a => a.identifier === liveSetIdentifier);
-
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati dell\'artista:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
+    return liveSetsData.find(a => a.identifier === route.params.identifier) ?? null;
   }
+);
 
-
-};
+if (liveSet.value) {
+  useLiveSetsSeo(liveSet.value, 'single');
+}
 
 watch(liveSet, (newLiveSet) => {
   if (newLiveSet) {
     useLiveSetsSeo(newLiveSet, 'single');
   }
-});
-
-onMounted(() => {
-  fetchLiveSetData();
 });
 
 </script>

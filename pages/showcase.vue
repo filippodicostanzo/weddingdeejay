@@ -11,7 +11,7 @@
 
       <div v-else-if="error" class="text-center p-4 bg-red-100 rounded-lg">
         <p class="text-red-600">{{ error.message }}</p>
-        <button @click="retryFetch" class="mt-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+        <button @click="retryFetch" class="mt-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600" :disabled="isRetrying">
           Retry
         </button>
       </div>
@@ -83,29 +83,49 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useYoutubeService } from '~/api/services/youtube'
 import { useLocationService } from '~/api/services/locations'
 import LoadSpinner from '~/components/LoadSpinner.vue'
 import Title from '~/components/Title.vue'
 
-// Stati
-const isLoading = ref(true)
-const error = ref(null)
-const videos = ref([])
-const locations = ref([])
-
-// Servizi
 const youtubeService = useYoutubeService()
 const locationService = useLocationService()
 
-const updateSeo = () => {
-  if (videos.value.length || locations.value.length) {
-    useShowcaseSeo(videos.value, locations.value);
-  }
-};
+const { data: showcaseData, pending: isLoading, error: fetchError } = await useAsyncData('showcase', async () => {
+  try {
+    const [videosResponse, locations] = await Promise.all([
+      youtubeService.getVideos('UCbsFSdZDpD2vCNHD6Vyf-PQ', 20),
+      locationService.getLocations()
+    ])
 
-// Funzione per formattare i numeri (1000 -> 1K, 1000000 -> 1M)
+    return {
+      videos: videosResponse.data || [],
+      locations: locations || []
+    }
+  } catch (err) {
+    console.error('Errore nel caricamento dei dati showcase:', err)
+    throw createError({
+      message: 'Si è verificato un errore nel caricamento dei video. Riprova più tardi.'
+    })
+  }
+})
+
+const videos = computed(() => showcaseData.value?.videos ?? [])
+const locations = computed(() => showcaseData.value?.locations ?? [])
+const error = computed(() => fetchError.value)
+const isRetrying = ref(false)
+
+const updateSeo = () => {
+  useShowcaseSeo(videos.value, locations.value)
+}
+
+updateSeo()
+
+watch(showcaseData, () => {
+  updateSeo()
+}, { deep: true })
+
 const formatNumber = (num) => {
   if (!num) return '0'
   if (num >= 1000000) {
@@ -117,55 +137,11 @@ const formatNumber = (num) => {
   return num.toString()
 }
 
-// Funzioni per il fetching dei dati
-const fetchYoutubeData = async () => {
-  try {
-    const response = await youtubeService.getVideos('UCbsFSdZDpD2vCNHD6Vyf-PQ', 20)
-    videos.value = response.data || []
-    updateSeo()
-  } catch (err) {
-    console.error('Errore nel caricamento dei video:', err)
-    error.value = {
-      message: 'Si è verificato un errore nel caricamento dei video. Riprova più tardi.'
-    }
-  }
-}
-
-const fetchLocationData = async () => {
-  try {
-    const response = await locationService.getLocations()
-    locations.value = response || []
-    updateSeo()
-  } catch (err) {
-    console.error('Errore nel caricamento delle locations:', err)
-  }
-}
-
-// Funzione per ricaricare i dati in caso di errore
 const retryFetch = async () => {
-  error.value = null
-  isLoading.value = true
-
-  try {
-    await Promise.all([
-      fetchYoutubeData(),
-      fetchLocationData()
-    ])
-  } finally {
-    isLoading.value = false
-  }
+  isRetrying.value = true
+  await refreshNuxtData('showcase')
+  isRetrying.value = false
 }
-
-// Caricamento iniziale dei dati
-onMounted(async () => {
-  await retryFetch()
-})
-
-
-// Aggiorniamo la SEO quando cambiano i dati
-watch([videos, locations], () => {
-  updateSeo()
-}, { deep: true })
 </script>
 
 <style scoped>

@@ -1,6 +1,6 @@
 // composables/usePackagesSeo.js
 import { packagesSeo } from '~/seo/pages/packages';
-import { generateSeoMeta } from '~/config/seo';
+import { generateSeoMeta, toAbsoluteUrl } from '~/config/seo';
 import type {Package} from "~/api/types";
 
 export function usePackagesSeo(packages: Package[] = []) {
@@ -18,7 +18,7 @@ export function usePackagesSeo(packages: Package[] = []) {
                 "name": pkg.name,
                 "description": pkg.details,
                 "image": pkg.cover.url,
-                "url": `${process.env.NUXT_PUBLIC_SITE_URL}/packages#${pkg.identifier}`
+                "url": toAbsoluteUrl(`/packages#${pkg.identifier}`)
             }
         }))
     };

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 
+usePrivacySeo();
 
 // Funzione che gestisce lo smooth scroll
 const handleSmoothScroll = () => {
@@ -33,7 +34,6 @@ const handleSmoothScroll = () => {
 
 
 onMounted(() => {
-  usePrivacySeo();
   handleSmoothScroll();
 });
 

@@ -19,7 +19,7 @@
 
             <div class="space-y-2">
               <h2 class="font-montserrat text-3xl font-black">{{ artist.name }}</h2>
-              <h4 class="font-montserrat text-primary font-black text-2xl">{{ artist.category.name }}</h4>
+              <h4 class="font-montserrat text-primary font-black text-2xl">{{ artist.category?.name }}</h4>
 
               <div class="!mt-5">
                 <ul class="contacts-list space-y-4">
@@ -44,7 +44,7 @@
                     </a>
                   </li>
                   <li>
-                    <a :href="artist.contacts.website" target="_blank" class="flex">
+                    <a :href="artist.contacts?.website" target="_blank" class="flex">
                       <img src="/icons/globe.png" class="image-filter mr-3" width="30" alt="Website">
                       <p class="font-montserrat">Website</p>
                     </a>
@@ -66,7 +66,9 @@
             </div>
 
             <div>
-              <PhotoGrid :item="artist" v-if="artist.carousel"/>
+              <ClientOnly>
+                <PhotoGrid :item="artist" v-if="artist.carousel"/>
+              </ClientOnly>
             </div>
 
 
@@ -76,7 +78,6 @@
             <h2 class="text-4xl text-center font-montserrat mb-5 font-black">Biography</h2>
             <div v-html="artist.biography" class="font-montserrat font-light space-y-4 text-justify"></div>
           </div>
-          <!-- Add more artist details here -->
         </div>
         <div v-else>
           <p>Artist not found.</p>
@@ -87,33 +88,26 @@
 </template>
 
 <script setup>
-import {ref, computed, onMounted, watch} from 'vue';
+import { computed, watch } from 'vue';
 import {useRoute} from 'vue-router';
 import {useArtistService} from '~/api/services/artists.ts';
 import Title from '~/components/Title.vue';
 import PhotoGrid from "~/components/PhotoGrid.vue";
 
-
-const artist = ref(null);
-const loading = ref(true);
-const error = ref(null);
 const route = useRoute();
 const {getArtists} = useArtistService();
 
-const fetchArtistData = async () => {
-  loading.value = true;
-  try {
+const { data: artist, pending: loading, error } = await useAsyncData(
+  `artist-${route.params.identifier}`,
+  async () => {
     const artistsData = await getArtists();
-    const artistIdentifier = route.params.identifier;
-    artist.value = artistsData.find(a => a.identifier === artistIdentifier);
-    useArtistsSeo(artist.value, 'single');
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati dell\'artista:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
+    return artistsData.find(a => a.identifier === route.params.identifier) ?? null;
   }
-};
+);
+
+if (artist.value) {
+  useArtistsSeo(artist.value, 'single');
+}
 
 const filteredSocial = computed(() => {
   if (artist.value && artist.value.social) {
@@ -127,12 +121,6 @@ watch(artist, (newArtist) => {
     useArtistsSeo(newArtist, 'single');
   }
 });
-
-onMounted(() => {
-  fetchArtistData();
-});
-
-
 </script>
 
 <style scoped>

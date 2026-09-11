@@ -1,6 +1,6 @@
 // composables/useServicesSeo.js
 import { servicesSeo } from '~/seo/pages/services';
-import { generateSeoMeta } from '~/config/seo';
+import { generateSeoMeta, toAbsoluteUrl } from '~/config/seo';
 import type {Service} from "~/api/types";
 
 export function useServicesSeo(services:Service[] = []) {
@@ -19,7 +19,7 @@ export function useServicesSeo(services:Service[] = []) {
                 "name": service.name,
                 "description": service.description,
                 "image": service.cover.url,
-                "url": `${process.env.NUXT_PUBLIC_SITE_URL}/services#${service.name.toLowerCase().replace(/\s+/g, '-')}`,
+                "url": toAbsoluteUrl(`/services#${service.name.toLowerCase().replace(/\s+/g, '-')}`),
                 "position": index + 1,
                 "serviceType": "Wedding Entertainment",
                 "provider": {

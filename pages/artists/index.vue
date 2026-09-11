@@ -19,46 +19,19 @@
 </template>
 
 <script setup>
-
-import {onMounted, ref, watch} from "vue";
-import {useRoute} from "#vue-router";
+import { watch } from "vue";
 import {useArtistService} from "~/api/services/artists";
 import Title from "~/components/Title.vue";
-import { useArtistsSeo } from '~/composables/useArtistsSeo';
 
-
-const loading = ref(true);
-const error = ref(null);
-const route = useRoute();
 const {getArtists} = useArtistService();
 
-const artistsData = ref([]);
+const { data: artistsData, pending: loading, error } = await useAsyncData('artists', () => getArtists())
 
-const fetchArtistData = async () => {
-  loading.value = true;
-  try {
-    artistsData.value = await getArtists();
-    useArtistsSeo(artistsData.value, 'list');
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati dell\'artista:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
-  }
-}
+useArtistsSeo(artistsData.value ?? [], 'list')
 
-onMounted(() => {
-  fetchArtistData();
-});
-
-
-// Aggiorniamo la SEO quando cambiano i dati degli artisti
 watch(artistsData, (newArtists) => {
   if (newArtists?.length) {
-    useArtistsSeo(newArtists);
+    useArtistsSeo(newArtists, 'list');
   }
 });
-
-
-
 </script>

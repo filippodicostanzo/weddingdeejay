@@ -45,40 +45,30 @@
 <script setup lang="ts">
 
 import Title from "~/components/Title.vue";
-import {ref, watch} from "vue";
+import { watch } from "vue";
 import {useRoute} from "#vue-router";
 import {useLocationService} from "~/api/services/locations";
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 
-const venue = ref(null);
-const loading = ref(true);
-const error = ref(null);
 const route = useRoute();
 const {getLocations} = useLocationService();
 
-const fetchLocationsData = async () => {
-  loading.value = true;
-  try {
+const { data: venue, pending: loading, error } = await useAsyncData(
+  `venue-${route.params.identifier}`,
+  async () => {
     const locationsData = await getLocations();
-    const locationIdentifier = route.params.identifier;
-    venue.value = locationsData.find(a => a.identifier === locationIdentifier);
-    console.log(venue);
-  } catch (err) {
-    console.error('Errore nel caricamento dei dati dell\'artista:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
+    return locationsData.find(a => a.identifier === route.params.identifier) ?? null;
   }
-};
+);
+
+if (venue.value) {
+  useVenuesSeo(venue.value, 'single');
+}
 
 watch(venue, (newVenue) => {
   if (newVenue) {
     useVenuesSeo(newVenue, 'single');
   }
-});
-
-onMounted(() => {
-  fetchLocationsData();
 });
 
 </script>

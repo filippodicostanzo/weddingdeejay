@@ -4,7 +4,7 @@
       props.mobile ? 'space-y-2' : 'flex flex-wrap justify-center lg:justify-end gap-4',
       'w-full'
     ]">
-      <li v-for="item in mainmenu" :key="item.slug">
+      <li v-for="item in mainMenuData" :key="item.slug">
         <NuxtLink
             :to="'/' + item.slug"
             :class="[
@@ -22,7 +22,6 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { useNuxtApp, useRoute } from '#app'
 import mainMenuData from '~/static/data/menu.json'
 
@@ -32,21 +31,13 @@ const props = defineProps({
 
 const route = useRoute()
 
-const mainmenu = ref([])
-
 const closeSideMenu = () => {
   const nuxtApp = useNuxtApp()
   nuxtApp.$emit('close-sidemenu')
 }
 
-// Simulating the fetch hook
-const fetchMenu = () => {
-  mainmenu.value = mainMenuData
-}
-
 const isLinkActive = (slug) => {
-  // Array di slug che devono essere attivi anche nelle sottopagine
-  const parentSlugs = ['venues', 'artists', 'livesets'] // aggiungi qui altri slug se necessario
+  const parentSlugs = ['venues', 'artists', 'livesets']
 
   if (parentSlugs.includes(slug)) {
     return route.path.startsWith('/' + slug)
@@ -54,13 +45,4 @@ const isLinkActive = (slug) => {
 
   return route.path === '/' + slug
 }
-
-// Call fetchMenu immediately
-onMounted(() => {
-  fetchMenu()
-})
-
-
-
-
 </script>

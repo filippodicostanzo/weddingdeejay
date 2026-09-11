@@ -10,12 +10,10 @@
         <div v-else>
           <div class="flex flex-col md:flex-row gap-5 my-5 bg-white p-10" v-for="item in packagesData"
                :key="item.identifier">
-            <!-- Colonna immagine -->
             <div class="w-full md:w-1/2 lg:w-1/3">
               <img :src="item.cover.url" class="w-full h-auto object-cover">
             </div>
 
-            <!-- Colonna contenuto -->
             <div class="w-full md:w-1/2 lg:w-2/3 pt-3 md:pt-0">
               <h2 class="text-4xl font-black mb-3 font-montserrat">{{ item.name }}</h2>
               <div v-html="item.details" class="font-montserrat"></div>
@@ -37,35 +35,14 @@
 </template>
 
 <script setup>
-
 import Title from "~/components/Title.vue";
-import {ref, onMounted} from "vue";
 import {usePackageService} from "~/api/services/packages";
-
-const loading = ref(true);
-const error = ref(null);
 
 const {getPackages} = usePackageService();
 
-const packagesData = ref([]);
+const { data: packagesData, pending: loading, error } = await useAsyncData('packages', () => getPackages())
 
-const fetchPackageData = async () => {
-  loading.value = true;
-  try {
-    packagesData.value = await getPackages();
-    usePackagesSeo(packagesData.value);
-  } catch (err) {
-    console.error('Error loading package data:', err);
-    error.value = err;
-  } finally {
-    loading.value = false;
-  }
-}
-
-onMounted(() => {
-  fetchPackageData();
-});
-
+usePackagesSeo(packagesData.value ?? [])
 </script>
 
 <style scoped>
