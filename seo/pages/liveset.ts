@@ -7,7 +7,7 @@ export const singleLiveSetSeo = {
         description: `Experience ${liveSet.artists.name}'s live DJ set from ${liveSet.locations.name}. Professional wedding entertainment and luxury event music in the Amalfi Coast.`,
         keywords: `${liveSet.name}, ${liveSet.artists.name}, wedding dj set, ${liveSet.locations.name}, live music performance`,
         image: liveSet.cover.url,
-        url: `${process.env.NUXT_PUBLIC_SITE_URL}/livesets/${liveSet.identifier}`
+        url: `/livesets/${liveSet.identifier}`
     }),
     generateSchema: (liveSet: LiveSet) => ({
         "@context": "https://schema.org",

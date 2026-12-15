@@ -1,0 +1,95 @@
+{
+  "updated": "Last updated: October 2026",
+  "privacy": {
+    "kicker": "Your data",
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "title": "Who we are",
+        "paragraphs": [
+          "The controller of the personal data collected through {domain} is {company} (VAT ID {vat}){addressPart}. For any question about your data you can write to {email}."
+        ]
+      },
+      {
+        "title": "What data we collect",
+        "paragraphs": [
+          "Data you send us: when you use the contact form, the quote request or the private song-list form, we collect what you type in — for example your name, email address, wedding date, venue, number of guests, budget, the package or artists you choose, your message and, for the song list, the songs you pick.",
+          "Browsing data: the systems that run the website receive, as part of normal operation, some technical data that travels with every web request (IP address, time of the request, pages visited, browser and device type). We do not use it to identify you; it only helps us keep the site working."
+        ]
+      },
+      {
+        "title": "Why we use it",
+        "paragraphs": [
+          "We use the data you send us only to answer your request and to prepare the service you ask for. The legal basis is the steps you ask us to take before a contract (Art. 6(1)(b) GDPR) and, for the forms, your consent (Art. 6(1)(a)).",
+          "With your consent we also measure how the site is used through Google Analytics, in aggregate form, to improve it. You can accept or refuse this at any time from the cookie settings."
+        ]
+      },
+      {
+        "title": "Who receives it",
+        "paragraphs": [
+          "Your data is handled by our authorised team and by the technical providers who host the site and deliver the form messages to our mailbox. We do not sell your data. We share it with other parties only when it is needed to provide the service you requested or when the law requires it."
+        ]
+      },
+      {
+        "title": "How long we keep it",
+        "paragraphs": [
+          "We keep your messages for as long as needed to handle your request and any resulting agreement, and then delete them, unless the law requires us to keep them longer."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "Under Articles 15–22 of Regulation (EU) 2016/679 you can ask us for access to your data, correction, deletion, restriction of or objection to processing, and portability. You can withdraw your consent at any time. Write to {email} and we will reply as soon as possible.",
+          "You also have the right to lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it)."
+        ]
+      }
+    ]
+  },
+  "cookie": {
+    "kicker": "Your choices",
+    "title": "Cookie Policy",
+    "sections": [
+      {
+        "title": "What cookies are",
+        "paragraphs": [
+          "Cookies are small text files that a website stores on your device. They keep the site working, remember your choices and, in some cases, let third-party services run on our pages."
+        ]
+      },
+      {
+        "title": "Essential cookies (always on)",
+        "paragraphs": [
+          "They are needed for the site to work and do not require consent. They remember the choice you make in the cookie banner."
+        ]
+      },
+      {
+        "title": "Analytics (only with your consent)",
+        "paragraphs": [
+          "Google Analytics helps us understand, in aggregate form, which pages are visited and how people move through the site. It is loaded only if you accept this category. Google may process this data in line with its own privacy policy."
+        ]
+      },
+      {
+        "title": "Spam protection (only with your consent)",
+        "paragraphs": [
+          "Our forms are protected by Google reCAPTCHA v3, which tells people from bots. Google's script is loaded only after you accept this category and the first time you send a form, and Google receives data about your device and browsing for that purpose. Without it, the forms cannot be sent."
+        ]
+      },
+      {
+        "title": "Embedded players",
+        "paragraphs": [
+          "Some pages show players or media from other services (for example Spotify, YouTube, Vimeo and Mixcloud). These services belong to third parties and may set their own cookies when their content is displayed. Please check their policies for details."
+        ]
+      },
+      {
+        "title": "How to change your mind",
+        "paragraphs": [
+          "You can review or withdraw your consent at any time with the “Cookie settings” link at the bottom of every page, or through your browser settings."
+        ]
+      }
+    ],
+    "table": [
+      { "name": "ncc_c, ncc_e", "provider": "This site", "purpose": "Remember your cookie choice", "duration": "1 year" },
+      { "name": "_ga, _ga_*", "provider": "Google Analytics", "purpose": "Anonymous usage statistics", "duration": "2 years" },
+      { "name": "_GRECAPTCHA", "provider": "Google reCAPTCHA", "purpose": "Spam protection for the forms", "duration": "6 months" }
+    ]
+  }
+}

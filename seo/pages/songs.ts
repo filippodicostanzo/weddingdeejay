@@ -1,11 +1,11 @@
 // seo/pages/private/songs.js
 export const songsSeo = {
     meta: {
-        title: 'Request Songs - Wedding Deejay Client Area',
-        description: 'Private area for Wedding Deejay clients to submit song requests and playlists for their event.',
+        title: "Client Area - Music Requests",
+        description: "Private area for Wedding Deejay clients to send song requests and playlists for their event.",
         robots: 'noindex, nofollow',
         image: '/images/header-songs.webp',
-        url: '/private/songs'
+        url: '/song-requests/songs'
     },
     schema: {
         "@context": "https://schema.org",

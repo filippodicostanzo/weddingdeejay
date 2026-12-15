@@ -1,7 +1,7 @@
 // api/types/liveset.ts
 import type { Image } from './common'
 import type { Artist } from './artist'
-import type { Location } from './location'
+import type { Venue } from './venue'
 
 export interface LiveSet {
     id: number;
@@ -10,7 +10,7 @@ export interface LiveSet {
     description: string;
     date: string;
     artists: Artist;
-    locations: Location;
+    locations: Venue;
     url: string;
     iframe: string;
     published_at: string;

@@ -1,6 +1,6 @@
 <template>
   <nav aria-label="Breadcrumb" class="py-2">
-    <ol class="flex items-center  text-sm justify-center">
+    <ol class="flex items-center text-sm" :class="align === 'left' ? 'justify-start' : 'justify-center'">
       <li class="flex items-center">
         <NuxtLink
             to="/"
@@ -19,7 +19,7 @@
         <NuxtLink
             :to="item.to"
             class="text-white hover:text-primary transition-colors font-montserrat"
-            :class="{ 'font-bold !text-primary': index === crumbs.length - 1 }"
+            :class="{ 'font-bold text-primary!': index === crumbs.length - 1 }"
         >
           {{ item.title }}
         </NuxtLink>
@@ -37,6 +37,10 @@ const props = defineProps({
   title: {
     type: String,
     required: true
+  },
+  align: {
+    type: String,
+    default: 'center'
   }
 })
 

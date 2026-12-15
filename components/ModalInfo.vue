@@ -3,7 +3,7 @@
   <Transition name="modal">
     <div v-if="isOpen" class="fixed inset-0 z-50 overflow-y-auto">
       <!-- Overlay scuro -->
-      <div class="fixed inset-0 bg-black bg-opacity-80 transition-opacity" @click="closeModal"></div>
+      <div class="fixed inset-0 bg-black/80 transition-opacity" @click="closeModal"></div>
 
       <!-- Contenitore del modal -->
       <div class="flex min-h-screen items-center justify-center p-4 text-center sm:p-0">
@@ -15,7 +15,7 @@
             <h3 class="text-xl font-semibold">
               {{ data?.name }}
             </h3>
-            <button @click="closeModal" class="text-gray-400 hover:text-gray-500 focus:outline-none">
+            <button @click="closeModal" class="text-gray-400 hover:text-gray-500 focus:outline-hidden">
               <span class="sr-only">Close</span>
               <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

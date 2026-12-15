@@ -1,8 +1,9 @@
 // seo/pages/home.ts
 export const homeSeo = {
     meta: {
-        title: 'Wedding Deejay - Professional DJs for your Event',
-        description: 'Premier wedding and event DJs with over 20 years of experience in the Amalfi Coast. Offering bespoke music entertainment, silent disco, and professional sound services for luxury weddings and exclusive events in Italy.',
+        titleTemplate: '%s',
+        title: "Wedding Deejay | Wedding DJs & Live Music, Amalfi Coast",
+        description: "Wedding DJs, live musicians and premium sound with 20+ years of experience. Weddings and events on the Amalfi Coast and across Italy.",
         image: '/images/slider-01.webp',
         url: '/'
     },
@@ -25,11 +26,6 @@ export const homeSeo = {
                 "latitude": "40.6333",
                 "longitude": "14.6027"
             }
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "reviewCount": "100"
         },
         "makesOffer": [
             {

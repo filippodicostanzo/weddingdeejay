@@ -1,7 +1,7 @@
 // api/types/playlist.ts
-import type { BaseEntity } from './common'
-
-export interface Playlist extends BaseEntity {
+export interface Playlist {
+    id: number;
+    identifier: string;
     name: string;
     url: string;
     order: number;

@@ -1,11 +1,11 @@
 // seo/pages/private.js
 export const privateSeo = {
     meta: {
-        title: 'Private Area - Wedding Deejay',
-        description: 'Private access area for Wedding Deejay clients. Please enter your credentials to access exclusive content.',
+        title: "Private Area",
+        description: "Private area for Wedding Deejay clients.",
         robots: 'noindex, nofollow', // Impedisce l'indicizzazione della pagina privata
         image: '/images/header-private.webp',
-        url: '/private'
+        url: '/song-requests'
     },
     schema: {
         "@context": "https://schema.org",

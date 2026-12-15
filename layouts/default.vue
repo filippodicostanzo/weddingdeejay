@@ -6,8 +6,10 @@
     <DownloadApp/>
     <Footer/>
     <Copyright/>
+    <PolicyModal />
     <SideNav/>
     <ScrollToTopButton/>
+    <WhatsAppButton />
     <CookieControl locale="en" />
   </div>
 </template>

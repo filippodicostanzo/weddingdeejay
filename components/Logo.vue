@@ -12,7 +12,7 @@ const imgClass = computed(() => {
 
 <template>
   <nuxt-link to="/">
-    <img src="/images/logo.svg" alt="Wedding Deejay" width="250" :class="imgClass">
+    <img src="/images/logo.svg" alt="Wedding Deejay" width="250" :class="[imgClass, type === 'header' ? 'w-40 lg:w-44' : '']">
   </nuxt-link>
 </template>
 

@@ -185,7 +185,7 @@ const scrollToServices = () => {
 
       .btn-primary {
         color: #fff;
-        background-color: theme('colors.primary.DEFAULT');
+        background-color: var(--color-primary);
         border-color: #fff;
         width: 180px;
         height: 40px;
@@ -214,7 +214,7 @@ const scrollToServices = () => {
 
   .swiper-button-next,
   .swiper-button-prev {
-    color: theme('colors.primary.DEFAULT');
+    color: var(--color-primary);
   }
 
   .swiper-button-prev {

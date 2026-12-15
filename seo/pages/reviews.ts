@@ -1,8 +1,8 @@
 // seo/pages/reviews.ts
 export const reviewsSeo = {
     meta: {
-        title: 'Wedding DJ Reviews & Testimonials - Amalfi Coast Events',
-        description: 'Read authentic reviews from couples who celebrated their weddings with our professional DJs in the Amalfi Coast. Discover their experiences with our premier entertainment services.',
+        title: "Wedding DJ Reviews from Real Couples",
+        description: "Read verified Google reviews from couples who trusted Wedding Deejay for their wedding music on the Amalfi Coast.",
         keywords: 'wedding dj reviews, amalfi coast wedding reviews, dj testimonials, wedding entertainment reviews',
         image: '/images/header-reviews.webp',
         url: '/reviews'

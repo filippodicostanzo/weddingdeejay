@@ -16,7 +16,7 @@ export const defaultSeoConfig = {
 };
 
 export function getSiteUrl() {
-    return (process.env.NUXT_PUBLIC_SITE_URL || 'https://www.weddingdeejayamalficoast.com').replace(/\/$/, '');
+    return (process.env.NUXT_PUBLIC_SITE_URL || 'https://www.weddingdeejay.it').replace(/\/$/, '');
 }
 
 function hasFileExtension(path) {
@@ -50,17 +50,22 @@ export function generateSeoMeta(options = {}) {
 
     return {
         title: seo.title,
-        titleTemplate: `%s | ${seo.siteName}`,
+        // `titleTemplate: '%s'` in a page's meta drops the brand suffix (e.g. the home page).
+        titleTemplate: seo.titleTemplate ?? `%s | ${seo.siteName}`,
         meta: [
             { name: 'description', content: seo.description },
             { name: 'keywords', content: seo.keywords },
 
-            { property: 'og:type', content: 'website' },
+            { property: 'og:type', content: seo.ogType || 'website' },
             { property: 'og:title', content: seo.title },
             { property: 'og:description', content: seo.description },
             { property: 'og:image', content: imageUrl },
             { property: 'og:url', content: canonicalUrl },
             { property: 'og:site_name', content: seo.siteName },
+            ...(seo.imageAlt ? [{ property: 'og:image:alt', content: seo.imageAlt }, { name: 'twitter:image:alt', content: seo.imageAlt }] : []),
+            // Extra tags of the page (e.g. article:published_time).
+            ...(seo.extraMeta || []),
+            { property: 'og:locale', content: 'en_US' },
 
             { name: 'twitter:card', content: seo.social.twitter.card },
             { name: 'twitter:title', content: seo.title },
@@ -68,24 +73,15 @@ export function generateSeoMeta(options = {}) {
             { name: 'twitter:image', content: imageUrl },
             { name: 'twitter:site', content: seo.social.twitter.site },
 
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { charset: 'utf-8' },
-            { name: 'robots', content: 'index, follow' },
+            // robots comes from the page's meta (noindex for private pages), indexable by default.
+            { name: 'robots', content: seo.robots || 'index, follow, max-image-preview:large' },
             { name: 'geo.region', content: 'IT' },
             { name: 'geo.placename', content: 'Amalfi Coast' },
             { name: 'format-detection', content: 'telephone=no' }
         ],
         link: [
             { rel: 'canonical', href: canonicalUrl },
-            { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-            {
-                rel: 'stylesheet',
-                href: 'https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800,900'
-            },
-            {
-                rel: 'stylesheet',
-                href: 'https://fonts.googleapis.com/css?family=Poppins:400,700,900'
-            }
+            { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
         ]
     };
 }

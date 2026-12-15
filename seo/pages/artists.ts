@@ -1,10 +1,11 @@
 // seo/pages/artists.ts
 import type { Artist } from '~/api/types/artist';
+import { htmlToText } from '~/utils/artist';
 
 export const artistsSeo = {
     meta: {
-        title: 'Professional Wedding DJs & Artists in Amalfi Coast',
-        description: 'Meet our elite team of professional wedding DJs performing in the Amalfi Coast. Each artist brings years of experience in luxury events and destination weddings in Italy.',
+        title: "Wedding DJs & Live Musicians",
+        description: "Meet our wedding DJs, saxophonists, vocalists, percussionists and performers: hand-picked artists for weddings on the Amalfi Coast and in Italy.",
         keywords: 'wedding dj performers, professional dj artists amalfi coast, wedding entertainment italy, luxury event djs',
         image: '/images/header-artists.webp',
         url: '/artists'
@@ -35,10 +36,10 @@ export const artistsSeo = {
                     "position": index + 1,
                     "item": {
                         "@type": "Person",
-                        "name": artist.name,
-                        "image": artist.cover.url,
-                        "description": artist.biography,
-                        "jobTitle": artist.category.name,
+                        "name": artist.stage_name,
+                        "image": artist.cover,
+                        "description": htmlToText(artist.resume || artist.biography),
+                        "jobTitle": artist.category || artist.type,
                         "url": `${process.env.NUXT_PUBLIC_SITE_URL}/artists/${artist.identifier}`
                     }
                 }))

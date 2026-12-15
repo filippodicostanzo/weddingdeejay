@@ -1,15 +1,15 @@
 // seo/pages/venues.ts
-import type { Location } from '~/api/types/location';
+import type { Venue } from '~/api/types/venue';
 
 export const venuesSeo = {
     meta: {
-        title: 'Luxury Wedding Venues in Amalfi Coast - DJ Services',
-        description: 'Discover premier wedding venues in the Amalfi Coast where we provide our professional DJ services. From historic villas to luxury hotels, find the perfect location for your celebration.',
+        title: "Wedding Venues on the Amalfi Coast",
+        description: "Villas, resorts and private estates where we play on the Amalfi Coast and across Italy. Find your venue and see our DJ and live music setups.",
         keywords: 'wedding venues amalfi coast, luxury wedding locations italy, destination wedding venues, amalfi coast event spaces',
         image: '/images/header-venues.webp',
         url: '/venues'
     },
-    generateSchema(venues: Location[]) {
+    generateSchema(venues: Venue[]) {
         return {
             "@context": "https://schema.org",
             "@type": "CollectionPage",

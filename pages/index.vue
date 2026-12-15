@@ -1,15 +1,17 @@
 <template>
-  <Slider />
-  <HomeServices :data="services" :loading="loading" />
+  <HomeHero />
+  <HomeServices />
   <HomeAbout />
   <HomeArtists :data="artists" :loading="loading" />
-  <HomePackages :data="packages" :loading="loading" />
-  <HomeYoutube :data="youtube" :loading="loading" />
-  <HomeLocations :data="locations" :loading="loading" />
+  <HomeCoverage />
+  <HomeShowcase :data="youtube" :loading="loading" />
+  <HomeVenues :data="venues" :loading="loading" />
   <HomeInstagram :data="instagram" :loading="loading" />
   <HomePlaylists :data="playlists" :loading="loading" />
   <HomeGoogleReviews :data="googleReviews" :loading="loading" />
   <HomeLivesets :data="livesets" :loading="loading" />
+  <HomeJournal :data="journal" />
+  <HomeBookCall />
   <HomeContacts />
 </template>
 
@@ -18,12 +20,11 @@ import { computed } from 'vue'
 import { useArtistService } from '~/api/services/artists'
 import { useInstagramService } from "~/api/services/instagram"
 import { useLiveSetService } from "~/api/services/livesets";
-import { useLocationService } from "~/api/services/locations"
-import { usePackageService } from '~/api/services/packages'
+import { useVenueService } from "~/api/services/venues"
 import { usePlaylistService } from "~/api/services/playlists"
-import { useServiceService } from "~/api/services/services"
 import { useYoutubeService } from '~/api/services/youtube'
 import { useGoogleReviewsService } from '~/api/services/googlereviews'
+import { useJournalService } from '~/api/services/journal'
 
 useHomeSeo()
 
@@ -40,48 +41,45 @@ injectStructuredData([
   getWebsiteSchema()
 ])
 
-const { getArtists } = useArtistService()
+const { getSortedArtists } = useArtistService()
 const { getPosts } = useInstagramService()
-const { getLiveSets } = useLiveSetService()
-const { getLocations } = useLocationService()
-const { getPackages } = usePackageService()
-const { getPlaylists } = usePlaylistService()
-const { getServices } = useServiceService()
+const { getSortedLiveSets } = useLiveSetService()
+const { getVenues } = useVenueService()
+const { getSortedPlaylists } = usePlaylistService()
 const { getVideos: getYoutubeVideos } = useYoutubeService()
 const { getReviews: getGoogleReviews } = useGoogleReviewsService()
+const { getLatestPosts } = useJournalService()
 
 const { data: homeData, pending: loading, error } = await useAsyncData('home-page-data', async () => {
   const [
     artistsData,
     instagramData,
     livesetsData,
-    locationsData,
-    packagesData,
+    venuesData,
     playlistsData,
     googleReviewsData,
-    servicesData,
-    youtubeData
+    youtubeData,
+    journalData
   ] = await Promise.all([
-    getArtists(),
+    getSortedArtists(),
     getPosts(),
-    getLiveSets(),
-    getLocations(),
-    getPackages(),
-    getPlaylists(),
+    getSortedLiveSets(),
+    getVenues(),
+    getSortedPlaylists(),
     getGoogleReviews(),
-    getServices(),
-    getYoutubeVideos()
+    getYoutubeVideos(),
+    // The journal must never break the home page.
+    getLatestPosts(3).catch(() => [])
   ])
 
   return {
     artists: artistsData,
     instagram: instagramData,
     livesets: livesetsData,
-    locations: locationsData,
-    packages: packagesData,
+    venues: venuesData,
     playlists: playlistsData,
     googleReviews: googleReviewsData,
-    services: servicesData,
+    journal: journalData,
     youtube: youtubeData?.data ? youtubeData.data.slice(0, 6) : []
   }
 })
@@ -89,11 +87,10 @@ const { data: homeData, pending: loading, error } = await useAsyncData('home-pag
 const artists = computed(() => homeData.value?.artists ?? [])
 const instagram = computed(() => homeData.value?.instagram ?? [])
 const livesets = computed(() => homeData.value?.livesets ?? [])
-const locations = computed(() => homeData.value?.locations ?? [])
-const packages = computed(() => homeData.value?.packages ?? [])
+const venues = computed(() => homeData.value?.venues ?? [])
 const playlists = computed(() => homeData.value?.playlists ?? [])
 const googleReviews = computed(() => homeData.value?.googleReviews ?? [])
-const services = computed(() => homeData.value?.services ?? [])
+const journal = computed(() => homeData.value?.journal ?? [])
 const youtube = computed(() => homeData.value?.youtube ?? [])
 </script>
 

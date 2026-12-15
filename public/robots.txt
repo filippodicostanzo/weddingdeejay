@@ -2,9 +2,9 @@
 User-agent: *
 Allow: /
 
-# Blocca pagine private
-Disallow: /private/
+# Private client area (not indexable)
+Disallow: /private
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://www.weddingdeejayamalficoast.com/sitemap.xml
+Sitemap: https://www.weddingdeejay.it/sitemap.xml

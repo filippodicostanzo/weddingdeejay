@@ -10,13 +10,13 @@
         :onInit="onInit"
         :onBeforeSlide="onBeforeSlide"
     >
-      <div class="grid grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         <div
             v-for="(image, index) in item.carousel"
             :key="index"
             :data-src="image.url"
             :class="[
-        'relative overflow-hidden w-full',
+        'relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden w-full',
         // Nascondi elementi specifici su mobile e tablet
         'md:block',
         { 'hidden': shouldHideImage(index) }
@@ -29,7 +29,7 @@
           >
             <img
                 :src="image.url"
-                class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                class="w-full h-full object-cover object-bottom transition-transform duration-300 hover:scale-110"
                 loading="lazy"
                 alt="Gallery image"
             />
@@ -79,7 +79,7 @@ const plugins = [lgZoom, lgVideo];
 const shouldHideImage = (index) => {
   const isMobile = windowWidth.value <= 767;
   const isTablet = windowWidth.value > 767 && windowWidth.value <= 991;
-  if (isMobile && index >= 8) return true;
+  if (isMobile && index >= 6) return true;
   if (isTablet && index >= 6) return true;
   return false;
 };

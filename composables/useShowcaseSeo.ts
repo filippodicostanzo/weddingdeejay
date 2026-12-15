@@ -1,13 +1,13 @@
 // composables/useShowcaseSeo.js
 import { showcaseSeo } from '~/seo/pages/showcase';
 import { generateSeoMeta } from '~/config/seo';
-import type {Location, Video} from "~/api/types";
+import type {Venue, Video} from "~/api/types";
 
-export function useShowcaseSeo(videos: Video[] = [], locations: Location[] = []) {
+export function useShowcaseSeo(videos: Video[] = [], venues: Venue[] = []) {
     // Base meta configuration
     const baseMeta = showcaseSeo.meta;
 
-    // Creiamo uno schema dinamico che include video e locations
+    // Creiamo uno schema dinamico che include video e venues
     const dynamicSchema = {
         ...showcaseSeo.schema,
         // Aggiungiamo la sezione video
@@ -23,18 +23,18 @@ export function useShowcaseSeo(videos: Video[] = [], locations: Location[] = [])
                 "name": "Wedding Deejay"
             }
         })),
-        // Aggiungiamo la sezione locations
+        // Aggiungiamo la sezione venues
         "about": {
             "@type": "ItemList",
             "name": "Our Iconic Collaborations",
-            "itemListElement": locations.map((location, index) => ({
+            "itemListElement": venues.map((venue, index) => ({
                 "@type": "ListItem",
                 "position": index + 1,
                 "item": {
                     "@type": "Organization",
-                    "name": location.identifier,
-                    "image": location.logo.url,
-                    "url": location.url
+                    "name": venue.identifier,
+                    "image": venue.logo,
+                    "url": venue.url
                 }
             }))
         }

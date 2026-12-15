@@ -1,15 +1,15 @@
 // seo/pages/venue.ts
-import type { Location } from '~/api/types';
+import type { Venue } from '~/api/types';
 
 export const singleVenueSeo = {
-    generateMeta: (venue: Location) => ({
+    generateMeta: (venue: Venue) => ({
         title: `${venue.name} - Luxury Wedding Venue in ${venue.city}`,
         description: `Experience unforgettable wedding celebrations at ${venue.name} in ${venue.city}. Professional DJ services available at this exclusive Amalfi Coast venue.`,
         keywords: `${venue.name}, ${venue.city} wedding venue, luxury wedding location, amalfi coast wedding venue`,
         image: venue.cover.url,
-        url: `${process.env.NUXT_PUBLIC_SITE_URL}/venues/${venue.identifier}`
+        url: `/venues/${venue.identifier}`
     }),
-    generateSchema: (venue: Location) => ({
+    generateSchema: (venue: Venue) => ({
         "@context": "https://schema.org",
         "@type": "Place",
         "name": venue.name,

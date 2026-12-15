@@ -1,5 +1,5 @@
 // api/services/instagram.service.ts
-import type { InstagramPost } from '../types/instagram.types'
+import type { InstagramPost } from '../types/instagram'
 
 export const useInstagramService = () => {
     const instagramUrl = 'https://php.localidautore.it/rapidinsta/index.php'

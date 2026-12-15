@@ -1,13 +1,18 @@
+import { getSiteUrl } from '~/config/seo'
+
 export const useStructuredData = () => {
     const config = useRuntimeConfig()
+    // Always an absolute, trailing-slash-free URL (NUXT_PUBLIC_SITE_URL may be unset at build time).
+    const siteUrl = getSiteUrl()
+    const logoUrl = `${siteUrl}/images/logo.svg`
 
     const getOrganizationSchema = () => {
         return {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             'name': 'Wedding Deejay',
-            'url': config.public.linkWebSite,
-            'logo': `${config.public.linkWebSite}/images/logo.png`,
+            'url': siteUrl,
+            'logo': logoUrl,
             'description': 'Wedding DJ e servizi per eventi sulla Costiera Amalfitana. DJ professionisti per matrimoni, feste private e eventi aziendali.',
             'sameAs': [
                 config.public.linkFacebook,
@@ -38,9 +43,9 @@ export const useStructuredData = () => {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             'name': 'Wedding Deejay',
-            'image': `${config.public.linkWebSite}/images/logo.png`,
-            '@id': config.public.linkWebSite,
-            'url': config.public.linkWebSite,
+            'image': logoUrl,
+            '@id': siteUrl,
+            'url': siteUrl,
             'telephone': config.public.phone_1,
             'priceRange': '€€€',
             'address': {
@@ -53,20 +58,6 @@ export const useStructuredData = () => {
                 '@type': 'GeoCoordinates',
                 'latitude': 40.6333,
                 'longitude': 14.6000
-            },
-            'openingHoursSpecification': {
-                '@type': 'OpeningHoursSpecification',
-                'dayOfWeek': [
-                    'Monday',
-                    'Tuesday',
-                    'Wednesday',
-                    'Thursday',
-                    'Friday',
-                    'Saturday',
-                    'Sunday'
-                ],
-                'opens': '09:00',
-                'closes': '22:00'
             }
         }
     }
@@ -76,15 +67,7 @@ export const useStructuredData = () => {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             'name': 'Wedding Deejay',
-            'url': config.public.linkWebSite,
-            'potentialAction': {
-                '@type': 'SearchAction',
-                'target': {
-                    '@type': 'EntryPoint',
-                    'urlTemplate': `${config.public.linkWebSite}/search?q={search_term_string}`
-                },
-                'query-input': 'required name=search_term_string'
-            }
+            'url': siteUrl,
         }
     }
 
@@ -96,7 +79,7 @@ export const useStructuredData = () => {
                 '@type': 'ListItem',
                 'position': index + 1,
                 'name': item.name,
-                'item': `${config.public.linkWebSite}${item.url}`
+                'item': `${siteUrl}${item.url}`
             }))
         }
     }
@@ -141,26 +124,26 @@ export const useStructuredData = () => {
                 }
             },
             'image': [
-                event.image || `${config.public.linkWebSite}/images/logo.png`
+                event.image || logoUrl
             ],
             'organizer': {
                 '@type': 'Organization',
                 'name': 'Wedding Deejay',
-                'url': config.public.linkWebSite
+                'url': siteUrl
             },
             'offers': event.offers ? {
                 '@type': 'Offer',
                 'price': event.offers.price,
                 'priceCurrency': event.offers.priceCurrency || 'EUR',
                 'availability': event.offers.availability || 'https://schema.org/InStock',
-                'url': event.offers.url || config.public.linkWebSite,
+                'url': event.offers.url || siteUrl,
                 'validFrom': event.startDate
             } : {
                 '@type': 'Offer',
                 'price': '0',
                 'priceCurrency': 'EUR',
                 'availability': 'https://schema.org/InStock',
-                'url': config.public.linkWebSite
+                'url': siteUrl
             }
         }
     }
@@ -178,7 +161,7 @@ export const useStructuredData = () => {
             'provider': {
                 '@type': 'Organization',
                 'name': service.provider || 'Wedding Deejay',
-                'url': config.public.linkWebSite
+                'url': siteUrl
             },
             'areaServed': {
                 '@type': 'Country',
@@ -246,7 +229,7 @@ export const useStructuredData = () => {
             'itemReviewed': {
                 '@type': 'LocalBusiness',
                 'name': 'Wedding Deejay',
-                'image': `${config.public.linkWebSite}/images/logo.png`,
+                'image': logoUrl,
                 'address': {
                     '@type': 'PostalAddress',
                     'addressCountry': 'IT',
@@ -271,9 +254,9 @@ export const useStructuredData = () => {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             'name': 'Wedding Deejay',
-            'image': `${config.public.linkWebSite}/images/logo.png`,
-            '@id': config.public.linkWebSite,
-            'url': config.public.linkWebSite,
+            'image': logoUrl,
+            '@id': siteUrl,
+            'url': siteUrl,
             'telephone': config.public.phone_1,
             'priceRange': '€€€',
             'address': {

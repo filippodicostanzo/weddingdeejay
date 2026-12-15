@@ -3,6 +3,7 @@ import _ from 'lodash'
 import { useArtistService } from '~/api/services/artists'
 import { usePackageService } from '~/api/services/packages'
 import type { Artist, Package } from '~/api/types'
+import { artistKey, artistLabel } from '~/utils/artist'
 
 export const useFetchData = () => {
     const artists = ref<Artist[]>([])
@@ -15,13 +16,13 @@ export const useFetchData = () => {
 
     // Computed per categorizzare gli artisti
     const categorizedArtists = computed(() => {
-        return _.groupBy(artists.value, 'category.identifier')
+        return _.groupBy(artists.value, (a: Artist) => artistKey(a))
     })
 
     // Computed per ottenere solo i DJ
     const deejays = computed(() => {
         return _.chain(artists.value)
-            .filter((item: { category: { identifier: string } }) => item.category.identifier === 'deejay')
+            .filter((item: Artist) => artistKey(item) === 'deejay')
             .orderBy(['order'], ['asc'])
             .value()
     })
@@ -29,7 +30,7 @@ export const useFetchData = () => {
     // Computed per ottenere le categorie disponibili nell'ordine specificato (escluso deejay)
     const availableCategories = computed(() => {
         const categories = _.chain(artists.value)
-            .map((item: { category: any }) => item.category)
+            .map((item: Artist) => ({ identifier: artistKey(item), name: artistLabel(item) }))
             .uniqBy('identifier')
             .filter((category: { identifier: string }) => category.identifier !== 'deejay') // Escludiamo deejay
             .value()

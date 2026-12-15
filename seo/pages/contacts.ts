@@ -1,8 +1,8 @@
 // seo/pages/contacts.js
 export const contactsSeo = {
     meta: {
-        title: 'Contact Wedding Deejay - Professional DJ Services in Amalfi Coast',
-        description: 'Get in touch with Wedding Deejay for professional DJ services in Amalfi Coast. Contact us to discuss your wedding entertainment needs and receive a personalized quote.',
+        title: "Contact Wedding Deejay",
+        description: "Tell us the date and venue of your wedding. Call, WhatsApp, email or send a message and we'll take care of the music.",
         keywords: 'wedding dj contact, amalfi coast dj booking, wedding entertainment inquiry, dj services contact, wedding music consultation',
         image: '/images/header-contacts.webp',
         url: '/contacts'

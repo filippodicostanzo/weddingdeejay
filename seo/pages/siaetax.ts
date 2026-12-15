@@ -1,11 +1,11 @@
 // seo/pages/siae-tax.js
 export const siaeTaxSeo = {
     meta: {
-        title: 'SIAE Tax Guide for Weddings in Italy - Music Copyright Fees Explained',
-        description: 'Essential guide to SIAE Tax for weddings in Italy. Learn about Italian music copyright fees, payment procedures, and legal requirements for playing music at your Italian wedding celebration.',
+        title: "SIAE Tax for Weddings in Italy Explained",
+        description: "What SIAE tax is, when it applies to your wedding in Italy, how much it costs and how to pay it: a clear guide for couples.",
         keywords: 'SIAE tax, Italian wedding music fees, copyright fees Italy, wedding music licenses, SIAE payment, Italian music rights, wedding entertainment Italy, music permits Italy',
         image: '/images/header-playlists.webp',
-        url: '/siae-tax'
+        url: '/useful-links/siae-tax'
     },
     schema: {
         "@context": "https://schema.org",

@@ -7,9 +7,6 @@ export function useSiaeTaxSeo() {
 
     useHead(generateSeoMeta(baseMeta));
     useHead({
-        meta: [
-            { name: 'robots', content: 'noindex, nofollow' }
-        ],
         script: [{
             type: 'application/ld+json',
             innerHTML: JSON.stringify(siaeTaxSeo.schema)

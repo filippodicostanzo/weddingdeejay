@@ -3,8 +3,8 @@ import type { LiveSet } from '~/api/types/liveset';
 
 export const liveSetsSeo = {
     meta: {
-        title: 'Wedding DJ Live Sets & Performances in Amalfi Coast',
-        description: 'Experience our professional wedding DJ live sets from luxury events in the Amalfi Coast. Listen to our curated mixes and get inspired for your special day.',
+        title: "Wedding DJ Live Sets",
+        description: "Listen to full DJ sets recorded at real weddings and venues on the Amalfi Coast, and hear how we build a night before you book.",
         keywords: 'wedding dj live sets, amalfi coast dj mixes, professional wedding performances, luxury event music, wedding party mixes',
         image: '/images/header-livesets.webp',
         url: '/livesets'

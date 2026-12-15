@@ -1,9 +1,11 @@
+import { getSiteUrl } from '~/config/seo';
+
 // seo/pages/quote.ts
 export const quoteSeo = {
     meta: {
-        title: 'Request a Quote - Wedding DJ Services in Amalfi Coast',
-        description: 'Book your perfect wedding entertainment package in the Amalfi Coast. Get a personalized quote for our professional DJ services, including ceremony music, reception entertainment, and more.',
-        keywords: 'wedding dj quote, amalfi coast entertainment booking, wedding music services, event dj booking, luxury wedding entertainment, wedding dj packages',
+        title: "Request a Wedding DJ Quote",
+        description: "Request a personalised quote: pick the moments of your wedding day, add the day before or after, and choose DJs and live musicians.",
+        keywords: 'wedding dj quote, amalfi coast entertainment booking, wedding music services, event dj booking, luxury wedding entertainment',
         image: '/images/header-quote.webp',
         url: '/quote'
     },
@@ -29,7 +31,7 @@ export const quoteSeo = {
             "@type": "ReservationAction",
             "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://weddingdeejay.com/quote",
+                "urlTemplate": `${getSiteUrl()}/quote/`,
                 "actionPlatform": [
                     "http://schema.org/DesktopWebPlatform",
                     "http://schema.org/MobileWebPlatform"

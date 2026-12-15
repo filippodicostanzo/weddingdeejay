@@ -1,12 +1,12 @@
 // composables/useVenuesSeo.ts
-import type { Location } from '~/api/types/location';
+import type { Venue } from '~/api/types/venue';
 import { venuesSeo } from '~/seo/pages/venues';
 import { singleVenueSeo } from '~/seo/pages/venue';
 import { generateSeoMeta } from '~/config/seo';
 
 type VenueSeoType = 'list' | 'single';
 
-export function useVenuesSeo(data: Location[] | Location | undefined, type: VenueSeoType = 'list') {
+export function useVenuesSeo(data: Venue[] | Venue | undefined, type: VenueSeoType = 'list') {
     if (type === 'single' && data && !Array.isArray(data)) {
         const venueMeta = singleVenueSeo.generateMeta(data);
         const venueSchema = singleVenueSeo.generateSchema(data);

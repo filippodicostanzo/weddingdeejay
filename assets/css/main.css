@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #dc2751;
+  --color-primary-dark: #b31e41;
+  --color-secondary: #222;
+  --color-third: #f0f0f3;
+  --color-fourth: #282834;
+  --color-fifth: #044580;
+
+  --font-architects: "Tenor Sans", sans-serif;
+  --font-display: Georgia, Gelasio, "Times New Roman", serif;
+  --color-night: #0f0d14;
+  --color-sea: #101c2e;
+  --color-wine: #2a0c1a;
+  --color-marble: #ecebe7;
+  --color-lemon: #f0d77a;
+  --font-poppins: "Poppins";
+  --font-montserrat: "Montserrat";
+}
+
+/* Tailwind v4 defaults border-color to currentColor; restore the v3 gray-200 default
+   so the many border/border-b/border-t utilities in the templates keep their look. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Safety net against stray horizontal scroll (full-bleed sliders, arch, 3D canvases).
+   `clip` on the app root (not html/body) so no extra scroll container is created and
+   ScrollTrigger pinning keeps working. */
+#__nuxt {
+  overflow-x: clip;
+}
+
+@keyframes wavepulse {
+  0%, 30% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 1.03);
+  }
+  70%, 100% {
+    transform: scale(1, 1);
+  }
+}
+
+.wave-animation {
+  animation: wavepulse 1s ease-in-out infinite;
+}
+
+/* GSAP SplitText (type:"lines") injects these wrappers directly into the DOM,
+   outside any component's scoped styles, so the mask needs to live globally. */
+.split-line-mask {
+  display: block;
+  overflow: hidden;
+  /* Breathing room inside the mask so descenders (g, y, p), tall ascenders and italic
+     overhang aren't sliced by the tight display leading; negative margins keep the
+     layout exactly where it was. */
+  padding: 0.12em 0.15em 0.24em;
+  margin: -0.12em -0.15em -0.24em;
+}
+
+/* Native cursor hidden in favour of CustomCursor.vue's dot+ring — desktop
+   (fine pointer) only, and text inputs keep the real caret so users can still
+   tell where they're about to click to type. */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable] {
+    cursor: auto;
+  }
+}
+
+.image-filter {
+  filter: invert(21%) sepia(38%) saturate(4986%) hue-rotate(328deg) brightness(102%) contrast(94%);
+}
+
+.btn-primary {
+  @apply px-4 py-2 bg-primary text-white rounded-full hover:bg-primary transition-colors duration-200 font-montserrat text-sm;
+}
+
+.cookieControl {
+  /* Above the fixed header (z-40) so its preferences modal isn't cut by it; below the loader (z-50). */
+  z-index: 45 !important;
+}
+
+body::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  background-color: var(--color-secondary);
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+  background-color: var(--color-secondary);
+}
+
+body::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+  background-color: var(--color-primary);
+}
+
+/* Dark form controls used by the multi-step quote request (components/quote/*). */
+.quote-input {
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+  color-scheme: dark;
+}
+
+.quote-input::placeholder {
+  color: rgb(255 255 255 / 0.3);
+}
+
+.quote-input:hover {
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.quote-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.quote-input.is-error {
+  border-color: #f87171;
+}
+
+.quote-input option {
+  color: #0f0d14;
+}
+
+/* Native selects: Safari ignores padding and height unless the OS look is switched off,
+   so the arrow is drawn here (a round chip with a chevron) and the select gets the same
+   height as the text inputs. */
+select.quote-input,
+select.quote-input:hover,
+select.quote-input:focus {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 3.25rem;
+  line-height: 1.4;
+  padding-right: 3.5rem;
+  cursor: pointer;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 9.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E"),
+    radial-gradient(circle closest-side, rgb(255 255 255 / 0.1) 98%, transparent 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 1.25rem center, right 0.7rem center;
+  background-size: 1rem, 2.1rem 2.1rem;
+}
+
+select.quote-input:hover,
+select.quote-input:focus {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 9.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E"),
+    radial-gradient(circle closest-side, rgb(220 39 81 / 0.85) 98%, transparent 100%);
+}
+
+/* Make the date picker look like the other quote inputs. */
+.quote-datepicker {
+  --dp-border-radius: 0.9rem;
+  --dp-primary-color: #dc2751;
+  --dp-font-family: var(--font-montserrat), sans-serif;
+}
+
+.quote-datepicker .dp__input {
+  min-height: 3.1rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.quote-datepicker .dp__input::placeholder {
+  color: rgb(255 255 255 / 0.3);
+}
+
+.quote-datepicker .dp__input:hover {
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.quote-datepicker .dp__input_focus,
+.quote-datepicker .dp__input:focus {
+  border-color: #dc2751;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.quote-datepicker.is-error .dp__input {
+  border-color: #f87171;
+}
+
+.quote-datepicker .dp__input_icon {
+  color: #dc2751;
+}
+
+/* reCAPTCHA v3 badge hidden: the required Google notice is shown in the contact form (RecaptchaNotice) */
+.grecaptcha-badge {
+    visibility: hidden !important;
+}

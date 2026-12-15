@@ -4,7 +4,7 @@
     <div class="container mx-auto px-4">
       <div class="mb-12">
         <div class="text-center">
-          <h4 class="text-xl font-semibold text-primary mb-2 font-architects">What we do</h4>
+          <h4 class="text-sm font-bold tracking-wide text-primary mb-2 font-montserrat">What we do</h4>
           <h2 class="text-4xl font-bold text-white font-montserrat">Showcase</h2>
         </div>
       </div>

@@ -1,7 +1,7 @@
 // api/types/review.ts
 import type { BaseEntity } from './common'
 import type { Artist } from './artist'
-import type { Location } from './location'
+import type { Venue } from './venue'
 
 export interface Review extends BaseEntity {
     couple: string;
@@ -10,5 +10,5 @@ export interface Review extends BaseEntity {
     review: string;
     value: 'Five' | 'Four' | 'Three' | 'Two' | 'One';
     artists: Artist[];  // artisti associati alla review
-    locations?: Location; // location associata (opzionale)
+    locations?: Venue; // location associata (opzionale)
 }

@@ -1,43 +1,63 @@
 [
   {
-    "slug": "services",
-    "name": "services"
+    "name": "About",
+    "to": "/about"
   },
   {
-    "slug": "artists",
-    "name": "artists"
+    "name": "Services",
+    "to": "/services"
   },
   {
-    "slug": "packages",
-    "name": "packages"
+    "name": "Music",
+    "children": [
+      {
+        "name": "Artists",
+        "to": "/artists",
+        "description": "DJs and live musicians"
+      },
+      {
+        "name": "Livesets",
+        "to": "/livesets",
+        "description": "Listen to full sets"
+      },
+      {
+        "name": "Playlists",
+        "to": "/playlists",
+        "description": "Songs for every moment"
+      },
+      {
+        "name": "Showcase",
+        "to": "/showcase",
+        "description": "Videos from real weddings"
+      }
+    ]
   },
   {
-    "slug": "playlists",
-    "name": "playlists"
+    "name": "Weddings",
+    "children": [
+      {
+        "name": "Your Event",
+        "to": "/your-event",
+        "description": "Day before to day after"
+      },
+      {
+        "name": "Venues",
+        "to": "/venues",
+        "description": "Where we play"
+      },
+      {
+        "name": "Reviews",
+        "to": "/reviews",
+        "description": "What couples say"
+      }
+    ]
   },
   {
-    "slug": "showcase",
-    "name": "showcase"
-  },
-    {
-        "slug": "reviews",
-        "name": "reviews"
-    },
-  {
-    "slug": "livesets",
-    "name": "livesets"
+    "name": "Journal",
+    "to": "/journal"
   },
   {
-    "slug": "venues",
-    "name": "venues"
-  },
-  {
-    "slug": "quote",
-    "name": "quote"
-  },
-  {
-    "slug": "contacts",
-    "name": "contacts"
+    "name": "Contacts",
+    "to": "/contacts"
   }
 ]
-

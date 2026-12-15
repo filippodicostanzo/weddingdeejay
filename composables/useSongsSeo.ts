@@ -7,9 +7,6 @@ export function useSongsSeo() {
 
     useHead(generateSeoMeta(baseMeta));
     useHead({
-        meta: [
-            { name: 'robots', content: 'noindex, nofollow' }
-        ],
         script: [{
             type: 'application/ld+json',
             innerHTML: JSON.stringify(songsSeo.schema)

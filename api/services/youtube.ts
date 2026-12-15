@@ -17,7 +17,20 @@ export const useYoutubeService = () => {
     }
   }
 
+  const getPlaylistVideos = async (playlistId: string, count: number = 12) => {
+    try {
+      const response = await $fetch<YoutubeVideo[]>(
+        `https://php.localidautore.it/youtube/?playlist=${encodeURIComponent(playlistId)}&count=${count}`
+      )
+      return Array.isArray(response) ? response : []
+    } catch (error) {
+      console.error('❌ Error fetching YouTube playlist videos:', error)
+      return []
+    }
+  }
+
   return {
-    getVideos
+    getVideos,
+    getPlaylistVideos
   }
 }

@@ -1,6 +1,6 @@
 // api/services/artists.ts
 
-import axios from '../config/axios'
+import { appAxios as axios } from '../config/axios'
 import type { Artist } from '../types'
 
 export const useArtistService = () => {

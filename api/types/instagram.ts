@@ -1,8 +1,10 @@
 // types/instagram.ts
 
 export interface InstagramPost {
-    imageHighResolutionUrl: string;
-    caption: string;
+    image: string;
+    text: string;
     link: string;
-    createdTime: string;
+    date: number;
+    like_count: number;
+    comment_count: number;
 }

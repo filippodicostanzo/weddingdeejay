@@ -1,6 +1,6 @@
 // api/services/playlists.ts
 
-import axios from '../config/axios'
+import { appAxios as axios } from '../config/axios'
 import type { Playlist } from '../types'
 
 export const usePlaylistService = () => {

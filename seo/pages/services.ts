@@ -1,7 +1,7 @@
 export const servicesSeo = {
     meta: {
-        title: 'Luxury Wedding Entertainment Services in Amalfi Coast - Professional DJ Solutions',
-        description: 'Explore our premium wedding entertainment services in the Amalfi Coast. From ceremony music to reception DJs, silent discos, and sound equipment rental - create your perfect wedding soundtrack.',
+        title: "Wedding DJ, Live Music & Sound Services",
+        description: "DJs, live musicians and professional sound and lighting for your wedding on the Amalfi Coast, from the aperitivo to the last dance.",
         keywords: 'wedding entertainment services, amalfi coast wedding music, luxury event services, ceremony music, reception dj, silent disco wedding, sound equipment rental, professional audio services',
         image: '/images/header-services.webp',
         url: '/services'

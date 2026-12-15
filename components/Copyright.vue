@@ -1,84 +1,39 @@
 <template>
-  <section class="bg-fourth py-3">
-    <div class="container mx-auto px-4">
-      <div class="grid lg:grid-cols-3">
-        <div class="text-center">
-          <a class="cursor-pointer text-white font-montserrat text-sm hover:underline" @click="openModal('privacy')">Privacy Policy</a>
-          <span class="text-white font-montserrat text-sm mx-3">|</span>
-          <a class="cursor-pointer text-white font-montserrat text-sm hover:underline" @click="openModal('cookie')">Cookie Policy</a>
-        </div>
+  <div class="bg-night">
+    <div class="container mx-auto flex flex-col items-center justify-between gap-4 px-6 py-6 font-montserrat text-xs text-gray-400 lg:flex-row">
+      <p>© {{ currentYear }} Wedding Deejay Amalfi Coast<span v-if="config.public.vatID"> · VAT ID {{ config.public.vatID }}</span></p>
 
-        <div class="text-center">
-          <p class="text-white font-montserrat text-sm">© {{currentYear}} Wedding Deejay Amalfi Coast</p>
-        </div>
-
-        <div class="text-center">
-          <p class="text-white font-montserrat text-sm">VAT ID {{config.public.vatID}}</p>
-        </div>
-      </div>
+      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <li>
+          <button type="button" class="legal-link" @click="open('privacy')">Privacy Policy</button>
+        </li>
+        <li>
+          <button type="button" class="legal-link" @click="open('cookie')">Cookie Policy</button>
+        </li>
+        <li>
+          <button type="button" class="legal-link" @click="openSettings">Cookie settings</button>
+        </li>
+      </ul>
     </div>
-
-    <!-- Modal -->
-    <Transition name="modal">
-      <ModalPrivacy
-          v-if="isModalOpen"
-          :source="modalType"
-          @close="closeModal"
-      />
-    </Transition>
-  </section>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import ModalPrivacy from './ModalPrivacy.vue'
-import {useRuntimeConfig} from '#app';
+const config = useRuntimeConfig()
+const currentYear = new Date().getFullYear()
 
-
-const currentYear = new Date().getFullYear();
-const isModalOpen = ref(false);
-const modalType = ref('');
-const config = useRuntimeConfig();
-
-const openModal = (type: string) => {
-  modalType.value = type;
-  isModalOpen.value = true;
-  // Blocca lo scroll del body quando il modal è aperto
-  document.body.style.overflow = 'hidden';
-}
-
-const closeModal = () => {
-  isModalOpen.value = false;
-  // Ripristina lo scroll del body quando il modal viene chiuso
-  document.body.style.overflow = '';
-}
-
-// Gestione chiusura con tasto ESC
-const handleEsc = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && isModalOpen.value) {
-    closeModal();
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleEsc);
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleEsc);
-  // Assicuriamoci di ripristinare lo scroll del body
-  document.body.style.overflow = '';
-})
+const { open } = usePolicyModal()
+const { openSettings } = useOptionalCookie('recaptcha')
 </script>
 
 <style scoped>
-.modal-enter-active,
-.modal-leave-active {
-  transition: opacity 0.3s ease;
+.legal-link {
+  color: rgb(156 163 175);
+  transition: color 0.2s ease;
 }
 
-.modal-enter-from,
-.modal-leave-to {
-  opacity: 0;
+.legal-link:hover,
+.legal-link:focus-visible {
+  color: var(--color-primary);
 }
 </style>
